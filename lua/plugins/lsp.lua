@@ -77,6 +77,13 @@ return {
         }
       })
 
+      cmp.setup.filetype({ 'sql' }, {
+        sources = {
+          { name = 'vim-dadbod-completion' },
+          { name = 'buffer' },
+        }
+      })
+
       lspcfgwin.default_options.border = 'rounded'
       msn.setup({ ui = { border = 'rounded' } })
 
@@ -105,19 +112,14 @@ return {
           }
         },
         filetypes = { 'yaml.docker-compose' },
-        root_dir = utl.root_pattern { 'compose.yaml', 'docker-compose.yaml' },
+        root_dir = utl.root_pattern { 'compose.yml', 'compose.yaml', 'docker-compose.yml', 'docker-compose.yaml' },
       })
 
       lsp.configure('yamlls', {
-        telemetry = { enable = 'false' },
-        redhat = {
-          telemetry = {
-            enabled = false,
-            enable = false
-          }
-        },
         settings = {
           yaml = {
+            telemetry = { enabled = false },
+            format = { enable = true },
             keyOrdering = false,
             customTags = {
               "!Ref sequence",
