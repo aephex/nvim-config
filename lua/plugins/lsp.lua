@@ -129,6 +129,15 @@ return {
         }
       })
 
+      lsp.configure('intelephense', {
+        settings = {
+          intelephense = {
+            telemetry = { enabled = false },
+            format = { braces = 'k&r' },
+          }
+        }
+      })
+
       lsp.configure('pylsp', {
         telemetry = { enable = 'false' },
         settings = {
