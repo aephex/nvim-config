@@ -18,7 +18,11 @@ return {
               "hrsh7th/cmp-nvim-lsp",
               "hrsh7th/cmp-nvim-lsp-signature-help",
               "hrsh7th/cmp-path",
-              "L3MON4D3/LuaSnip",
+              {
+                "L3MON4D3/LuaSnip",
+                version = "v2.*",
+                build = "make install_jsregexp"
+              },
               "rafamadriz/friendly-snippets",
               "ray-x/lsp_signature.nvim",
               "saadparwaiz1/cmp_luasnip",
@@ -122,8 +126,19 @@ return {
             format = { enable = true },
             keyOrdering = false,
             customTags = {
+              "!Cidr sequence",
+              "!Equals sequence",
+              "!FindInMap sequence",
+              "!GetAZs",
+              "!GetAtt",
+              "!ImportValue",
+              "!Join sequence",
               "!Ref sequence",
-              "!reference sequence"
+              "!Ref",
+              "!Select sequence",
+              "!Split sequence",
+              "!Sub",
+              "!reference sequence",
             }
           }
         }
@@ -191,7 +206,8 @@ return {
 
       nls.setup({
         sources = {
-          nls.builtins.code_actions.shellcheck,
+          require("none-ls-shellcheck.diagnostics"),
+          require("none-ls-shellcheck.code_actions"),
           nls.builtins.formatting.shfmt,
           nls.builtins.formatting.markdownlint
         },
@@ -199,6 +215,7 @@ return {
       })
     end,
     dependencies = {
+      "gbprod/none-ls-shellcheck.nvim",
       "williamboman/mason.nvim",
       "nvim-lua/plenary.nvim"
     },
