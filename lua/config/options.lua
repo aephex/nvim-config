@@ -1,4 +1,7 @@
 local opt = vim.opt
+local g = vim.g
+
+g.loaded_node_provider = 0
 
 -- Scrolling / Numbering
 opt.relativenumber = true
