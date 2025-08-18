@@ -1,7 +1,11 @@
 local opt = vim.opt
 local g = vim.g
 
+-- Disable Node
 g.loaded_node_provider = 0
+
+-- Disable Perl
+g.loaded_perl_provider = 0
 
 -- Scrolling / Numbering
 opt.relativenumber = true

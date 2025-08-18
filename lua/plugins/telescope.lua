@@ -1,6 +1,5 @@
 return {
-  'nvim-telescope/telescope.nvim',
-  version = '0.1.2',
+  'nvim-telescope/telescope.nvim', branch = '0.1.x',
   dependencies = {
     'nvim-lua/plenary.nvim',
     'ahmedkhalf/project.nvim',
