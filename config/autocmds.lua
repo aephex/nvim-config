@@ -22,7 +22,7 @@ autocmd("BufEnter", {
 })
 
 -- Auto-enable spelling for text files
-autocmd("Filetype", {
+autocmd("FileType", {
   pattern = { "gitcommit", "markdown", "text" },
   callback = function()
     vim.opt_local.wrap = true

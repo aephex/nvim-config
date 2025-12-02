@@ -1,0 +1,39 @@
+{
+  "plugins": {
+    "blink.cmp": {
+      "rev": "327fff9",
+      "src": "https://github.com/saghen/blink.cmp",
+      "version": "1.0.0 - 2.0.0"
+    },
+    "friendly-snippets": {
+      "rev": "572f566",
+      "src": "https://github.com/rafamadriz/friendly-snippets",
+      "version": "'main'"
+    },
+    "fzf-lua": {
+      "rev": "9fa87ea",
+      "src": "https://github.com/ibhagwan/fzf-lua",
+      "version": "'main'"
+    },
+    "nvim-lspconfig": {
+      "rev": "5bfcc89",
+      "src": "https://github.com/neovim/nvim-lspconfig",
+      "version": "2.0.0 - 3.0.0"
+    },
+    "nvim-treesitter": {
+      "rev": "42fc28ba",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "0.0.0 - 1.0.0"
+    },
+    "tokyonight.nvim": {
+      "rev": "545d72c",
+      "src": "https://github.com/folke/tokyonight.nvim",
+      "version": "4.0.0 - 5.0.0"
+    },
+    "vim-fugitive": {
+      "rev": "96c1009",
+      "src": "https://github.com/tpope/vim-fugitive",
+      "version": "3.0.0 - 4.0.0"
+    }
+  }
+}
