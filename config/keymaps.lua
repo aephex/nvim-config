@@ -19,15 +19,7 @@ map("n", "<leader>Q", ":bdelete!<CR>", { desc = 'Force close current buffer' })
 map("n", "<leader>x", "<vim.cmd>!chmod +x %<CR>", { silent = true, desc = 'Make current file executable' })
 map("n", "<F3>", vim.cmd.Ex, { desc = 'Open Explorer (NetRW)' })
 map("n", "<leader>e", ":Ex %:p:h<CR>", { desc = 'open [e]xplorer in CWD' })
--- map('n', '<leader>cc', ':ColorizerToggle<CR>', { desc = '[c]olor [c]odes toggle' })
-
--- Codeium
--- map('n', '<leader>ae', ':Codeium Enable<CR>', { desc = '[a]i [e]nable' })
--- map('n', '<leader>ad', ':Codeium Disable<CR>', { desc = '[a]i [d]isable' })
--- map('i', '<M-a>', function() return vim.fn['codeium#Accept']() end, { desc = 'Accept Codeium Completion', expr = true })
--- map('i', '<M-x>', function() return vim.fn['codeium#Clear']() end, { desc = 'Clear Codeium Completion', expr = true })
--- Default: <M-[> Previous Completion
--- Default: <M-]> Next Completion
+map('n', '<leader>cc', ':lua require("nvim-highlight-colors").toggle()<CR>', { desc = '[c]olor [c]odes toggle' })
 
 -- Moving
 map("n", "<C-d>", "<C-d>zz", { desc = 'Half page down, keep view centered' })
@@ -39,17 +31,6 @@ map("n", "N", "Nzzzv", { desc = 'Previous result, keep view centered' })
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = 'Move selection down' })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = 'Move selection up' })
 
--- Notes / KB / Wiki / Todo
--- All assume you are in the correct CWD.
--- Use Telescope/Projects keybinds below to ensure this
--- or set it with something like `:cd %:h` from an existing note.
--- It will replace everything except the first line and then try to format ('cause useless titles).
-map('n', '<leader>gn', ":find index.md<CR><ESC>", { desc = '[g]o to [n]otes index' })
-map('n', '<leader>nn', ":tabe .md | silent !mkdir -p %:p:h<C-b><C-Right><Right>", { desc = '[n]ew [n]ote' })
-map('n', '<leader>ni',
-  "gg\"zddVGdi<C-r>=map(glob('**/*', 0, 1), 'join([\"-\", v:val])')<CR><ESC>gg\"zP:lua vim.lsp.buf.format()<CR>",
-  { desc = 'generate [n]otes [i]ndex inline' })
-
 -- Quality of Life
 map("i", "<C-c>", "<Esc>")
 map("n", "Q", "<nop>") -- disable shift+q
@@ -57,11 +38,6 @@ map("n", "Q", "<nop>") -- disable shift+q
 -- Search & Replace
 map("n", "<C-h>", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = 'Replace occurences of word' })
 map("v", "<C-h>", [[y<ESC>:%s@\V<C-r>0@@gI<Left><Left><Left>]], { desc = 'Replace occurences selection' })
-
--- Sessions
---map('n', '<leader>sn', function() sessions.new() end, { desc = '[s]ession [n]ew' })
---map('n', '<leader>sl', function() sessions.list() end, { desc = '[s]ession [l]ist' })
---map('n', '<leader>su', function() sessions.update() end, { desc = '[s]ession [u]pdate' })
 
 -- Fuzzy Picker
 -- Relies on config/picker.lua
@@ -79,7 +55,6 @@ map('n', '<leader>fh', ':FzfLua command_history<CR>', { desc = '[f]uzzy [h]istor
 map('n', '<leader>fw', ':FzfLua grep_cword<CR>', { desc = '[f]uzzy search for current [w]ord' })
 map('n', '<leader>fk', ':FzfLua keymaps<CR>', { desc = '[f]uzzy [k]eymaps' })
 map('n', '<leader>fpp', ':FzfLua keymaps<CR>', { desc = '[f]uzzy [pp]paste registers' })
---map('n', '<leader>sp', telescope.extensions.projects.projects, { desc = '[s]earch [p]rojects' })
 
 -- Only active when LSP client is attached
 -- Relies on config/lsp.lua and config/picker.lua
