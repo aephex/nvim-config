@@ -11,13 +11,13 @@ autocmd("VimResized", {
 
 -- Stop commenting code from creating indents regardless of filetype
 autocmd("FileType", {
-  pattern = "",
+  pattern = "*",
   command = "setlocal indentkeys-=0#"
 })
 
 -- Don't auto comment new lines
 autocmd("BufEnter", {
-  pattern = "",
+  pattern = "*",
   command = "set fo-=c fo-=r fo-=o"
 })
 
@@ -32,14 +32,14 @@ autocmd("FileType", {
 
 -- Make active window more visible
 autocmd("WinEnter", {
-  pattern = "",
+  pattern = "*",
   callback = function()
     vim.opt_local.relativenumber = true
     vim.opt_local.cursorline = true
   end
 })
 autocmd("WinLeave", {
-  pattern = "",
+  pattern = "*",
   callback = function()
     vim.opt_local.relativenumber = false
     vim.opt_local.cursorline = false
